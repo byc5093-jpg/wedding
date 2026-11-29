@@ -14,11 +14,12 @@
 <meta property="og:locale" content="ko_KR">
 <!-- 배포 주소가 정해지면 추가 (카톡 미리보기 이미지는 1200×630 권장, 반드시 https 절대주소):
 <meta property="og:url" content="https://...">
-<meta property="og:image" content="https://.../img/og.jpg">
+<meta property="og:image" content="https://.../img/og.jpg">  ← img/og.jpg 준비됨, 주소만 채우면 됨
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"> -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="변용철 · 최주현 결혼합니다">
 <meta name="twitter:description" content="2027년 3월 7일 일요일 오후 3시 · 오펠리스 라비제홀(20F)">
+<link rel="preload" as="image" href="img/main.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Nanum+Myeongjo:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -156,9 +157,28 @@ section{position:relative}
 .side.l{left:5px;transform:translateY(-50%) rotate(180deg)}
 .side.r{right:5px}
 .cover .spacer{flex:1;min-height:18px}
-.bouquet{width:206px;height:auto;margin-top:30px;--base:.4s}
+/* cover photo — data-hero = "arch" | "frame" | "full" */
+.hero{position:relative;margin:28px auto 0;flex:none}
+.hero-in{width:100%;height:100%;overflow:hidden;background:#E3DDCC}
+.hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+.cover.in .hero img{animation:heroIn 2.4s var(--ease) both}
+@keyframes heroIn{from{transform:scale(1.06)}to{transform:none}}
+/* A — 아치형 */
+.cover[data-hero="arch"] .hero{width:min(252px,64vw);aspect-ratio:3/4;margin-top:34px}
+.cover[data-hero="arch"] .hero-in{border-radius:999px 999px 0 0}
+.cover[data-hero="arch"] .hero::after{content:"";position:absolute;inset:-8px -8px -8px;border:1px solid rgba(156,126,62,.55);border-radius:999px 999px 0 0;pointer-events:none}
+/* B — 인화 사진 액자 */
+.cover[data-hero="frame"] .hero{width:min(300px,78vw);aspect-ratio:4/5;padding:9px 9px 9px;background-color:var(--card);background-image:var(--noise);
+  box-shadow:0 1px 2px rgba(40,40,20,.12),0 22px 36px -22px rgba(30,36,18,.5);transform:rotate(-1.2deg)}
+.cover[data-hero="frame"] .hero::after{content:"";position:absolute;left:50%;top:-10px;width:74px;height:20px;transform:translateX(-50%) rotate(2deg);background:rgba(214,200,160,.55);box-shadow:0 1px 1px rgba(0,0,0,.05)}
+/* C — 풀블리드 */
+.cover[data-hero="full"]{padding-top:0}
+.cover[data-hero="full"] .mast,.cover[data-hero="full"] .mast2,.cover[data-hero="full"] .side{display:none}
+.cover[data-hero="full"] .hero{width:calc(100% + 60px);margin:0 -30px;height:min(62svh,540px)}
+.cover[data-hero="full"] .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(rgba(244,239,227,0),var(--paper) 92%);pointer-events:none}
+.cover[data-hero="full"] .core{margin-top:-46px;position:relative;z-index:1}
 .core{width:min(330px,calc(100vw - 60px));text-align:center}
-.cover .core{margin-top:10px}
+.cover .core{margin-top:26px}
 .core h1{font-family:var(--sc);font-weight:400;font-size:clamp(30px,9.4vw,36px);line-height:1.2;color:var(--ink);white-space:nowrap}
 .core h1 .kicker{display:block;line-height:1.4;margin-bottom:8px}
 .core h1 .nm{position:relative;display:inline-block}
@@ -196,6 +216,7 @@ section{position:relative}
 /* greeting */
 .quote{font-family:var(--en);font-style:italic;font-weight:300;font-size:25px;line-height:1.35;color:var(--ink);margin-top:40px}
 .quote em{font-style:normal;font-size:40px;line-height:0;vertical-align:-12px;margin-right:2px}
+.quote em.cl{margin:0 0 0 3px}
 .poem{font-size:14.5px;line-height:2.25;letter-spacing:.02em;color:var(--ink-body);margin-top:40px;word-break:keep-all}
 .poem+.poem{margin-top:26px}
 .greet .divider{margin-top:46px}
@@ -284,21 +305,13 @@ section{position:relative}
 .route-item h3{font-size:14px;letter-spacing:.14em;font-weight:700;color:var(--ink)}
 .route-item p{font-size:13px;line-height:1.85;color:var(--ink-body);margin-top:6px;word-break:keep-all}
 .route-item p b{font-weight:700;color:var(--ink)}
-.route-item small{display:block;font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.7}
+.route-item small{display:block;font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.7;word-break:keep-all}
 
 /* naver map */
 .map .nmap{width:100%;aspect-ratio:320/232;background:#F1EBDD}
 .map-note{font-size:11px;color:var(--ink-3);margin-top:8px;letter-spacing:.04em}
 .nm-pin{position:relative;width:28px;height:36px}
 .nm-pin svg{width:28px;height:36px;display:block;filter:drop-shadow(0 2px 3px rgba(20,26,12,.35))}
-
-/* bus stops */
-.bus{margin-top:10px;display:grid;gap:10px}
-.bus dt{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:.04em}
-.bus dt small{font-family:var(--en);font-weight:500;font-size:11px;color:var(--ink-3);margin-left:4px}
-.bus dd{font-size:12px;line-height:1.75;color:var(--ink-body);margin-top:2px;word-break:keep-all}
-.bus dd i{font-style:normal;display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--ink-2);margin-right:4px}
-.bus dd i::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
 
 /* gallery */
 .gal{max-width:322px;margin:40px auto 0;display:grid;gap:4px}
@@ -661,57 +674,16 @@ section{position:relative}
 <main class="paper" id="main">
 
   <!-- COVER -->
-  <section class="cover" id="cover">
+  <section class="cover" id="cover" data-hero="frame">
     <div class="mast rv" style="--d:.1s"><span>Vol. 01</span><b>The Wedding</b><span>Spring 2027</span></div>
     <div class="mast2 rv" style="--d:.15s"></div>
     <span class="side l rv" style="--d:.9s">Save the date — MMXXVII</span>
     <span class="side r rv" style="--d:.9s">Jung-gu, Seoul</span>
 
-    <svg class="bouquet ill draw" viewBox="0 0 240 262" aria-hidden="true">
-      <path d="M120 248 C118 200 112 150 96 100"/>
-      <path d="M120 248 C122 190 130 140 150 76"/>
-      <path d="M120 248 C121 210 120 170 122 122"/>
-      <path d="M120 248 C116 200 92 160 70 128"/>
-      <path d="M120 248 C112 215 88 188 62 164"/>
-      <path d="M120 248 C130 215 158 192 186 170"/>
-      <path d="M120 248 C128 205 156 160 178 112"/>
-      <path d="M120 248 C114 222 100 208 84 200"/>
-      <path d="M120 248 C126 224 140 212 156 206"/>
-      <use href="#leaf" transform="translate(117 199) rotate(-160) scale(.9)"/>
-      <use href="#leaf" transform="translate(108 150) rotate(-30) scale(.8)"/>
-      <use href="#leaf" transform="translate(102 122) rotate(-165) scale(.62)"/>
-      <use href="#leaf" transform="translate(125 192) rotate(-20) scale(.85)"/>
-      <use href="#leaf" transform="translate(132 136) rotate(-150) scale(.72)"/>
-      <use href="#leaf" transform="translate(142 104) rotate(-25) scale(.6)"/>
-      <use href="#leafS" transform="translate(121 189) rotate(-35) scale(.6)"/>
-      <use href="#leafS" transform="translate(121 157) rotate(-145) scale(.55)"/>
-      <use href="#leaf" transform="translate(102 182) rotate(-172) scale(.7)"/>
-      <use href="#leaf" transform="translate(86 153) rotate(-40) scale(.6)"/>
-      <use href="#leaf" transform="translate(107 217) rotate(-170) scale(.85)"/>
-      <use href="#leaf" transform="translate(86 188) rotate(-95) scale(.78)"/>
-      <use href="#leaf" transform="translate(73 175) rotate(-178) scale(.7)"/>
-      <use href="#leaf" transform="translate(62 164) rotate(-135) scale(.66)"/>
-      <use href="#leaf" transform="translate(136 218) rotate(-12) scale(.85)"/>
-      <use href="#leaf" transform="translate(157 191) rotate(-85) scale(.78)"/>
-      <use href="#leaf" transform="translate(173 180) rotate(-3) scale(.7)"/>
-      <use href="#leaf" transform="translate(186 170) rotate(-45) scale(.66)"/>
-      <use href="#leafS" transform="translate(178 112) rotate(-68) scale(.42)"/>
-      <use href="#leafS" transform="translate(174 121) rotate(-22) scale(.4)"/>
-      <use href="#leafS" transform="translate(173.5 121) rotate(-118) scale(.4)"/>
-      <use href="#leafS" transform="translate(171 128) rotate(-26) scale(.4)"/>
-      <use href="#leafS" transform="translate(170.5 128) rotate(-124) scale(.4)"/>
-      <use href="#leafS" transform="translate(167 135) rotate(-30) scale(.38)"/>
-      <use href="#leafS" transform="translate(166.5 135) rotate(-130) scale(.38)"/>
-      <use href="#cosmos" transform="translate(96 99) rotate(-10) scale(1.18)"/>
-      <use href="#wild" transform="translate(150 75) rotate(12) scale(1.08)"/>
-      <use href="#bud" transform="translate(122 123) scale(1.02)"/>
-      <use href="#wild" transform="translate(70 127) rotate(-20) scale(.68)"/>
-      <path class="g" d="M120 234 C112 226 102 226 103 233 C104 240 114 238 120 234 Z"/>
-      <path class="g" d="M120 234 C128 226 138 226 137 233 C136 240 126 238 120 234 Z"/>
-      <path class="g" d="M120 234 C117 241 113 248 108 255"/>
-      <path class="g" d="M120 234 C123 241 127 248 133 254"/>
-      <circle class="f" cx="120" cy="234" r="2.2"/>
-    </svg>
+    <!-- 메인 사진 — 위 section의 data-hero 값으로 스타일 선택 -->
+    <figure class="hero rv" style="--d:.2s">
+      <div class="hero-in"><img src="img/main.webp" alt="신랑 변용철과 신부 최주현" width="900" height="1350" fetchpriority="high" decoding="async"></div>
+    </figure>
 
     <!-- the card's face lands exactly here -->
     <div class="core" id="coverCore">
@@ -735,9 +707,9 @@ section{position:relative}
     <div class="folio"><i>p. 02</i></div>
     <div class="sec-body">
       <div class="sec-head rv"><span class="no foil">I.</span><span class="en">Invitation</span><span class="rule"></span></div>
-      <p class="quote rv"><em class="foil">“</em>Where two paths meet,<br>a meadow begins.</p>
+      <p class="quote rv"><em class="foil">“</em>Where two paths meet,<br>a meadow begins.<em class="foil cl">”</em></p>
       <h2 class="ko-title rv">초대합니다</h2>
-      <p class="poem rv">봄볕이 가장 고운 날,<br>서로의 계절이 되어 주기로 했습니다.</p>
+      <p class="poem rv">겨우내 기다린 봄이 움트는 날,<br>서로의 계절이 되어 주기로 했습니다.</p>
       <p class="poem rv">들꽃처럼 소박하지만<br>오래도록 곁에 피어 있는 사랑을<br>약속하려 합니다.</p>
       <p class="poem rv">귀한 걸음 하시어<br>저희의 첫 페이지를 함께 축복해 주세요.</p>
       <svg class="divider ill draw rv" viewBox="0 0 180 24" aria-hidden="true">
@@ -871,61 +843,78 @@ section{position:relative}
         <!-- 네이버 지도 (CONFIG.NAVER_MAP_KEY 입력 시 표시) -->
         <div class="nmap" id="nmap" hidden></div>
         <!-- 키가 없거나 지도 로딩 실패 시 보이는 약도 -->
-        <svg id="mapFallback" viewBox="0 0 320 232" role="img" aria-label="약도: 시청역 9번 출구에서 세종대로를 따라 숭례문 방향으로 걷다가 대한상공회의소 옆 세종대로9길로 들어서면 퍼시픽타워 20층 오펠리스입니다.">
-          <rect width="320" height="232" fill="#F1EBDD"/>
+        <svg id="mapFallback" viewBox="0 0 320 300" role="img" aria-label="약도: 시청역 9번 출구에서는 세종대로를 따라 남쪽으로 약 4분, 서울역 3번 출구에서는 숭례문을 지나 북쪽으로 약 7분 걸어 대한상공회의소 옆 세종대로9길로 들어서면 퍼시픽타워 20층 오펠리스입니다.">
+          <rect width="320" height="300" fill="#F1EBDD"/>
+          <!-- 블록 -->
+          <rect x="14" y="54" width="170" height="58" fill="#E9E3D3"/>
+          <rect x="230" y="40" width="76" height="70" fill="#E9E3D3"/>
+          <rect x="230" y="128" width="76" height="52" fill="#E9E3D3"/>
+          <rect x="14" y="222" width="150" height="24" fill="#E9E3D3"/>
           <!-- 서소문로 -->
           <rect x="0" y="30" width="196" height="12" fill="#FCFAF3"/>
           <path d="M0 30 H196 M0 42 H196" stroke="#56634A" stroke-width=".7"/>
           <text class="mt" x="60" y="25" text-anchor="middle" letter-spacing="2">서소문로</text>
           <!-- 세종대로 -->
-          <rect x="196" y="0" width="20" height="232" fill="#FCFAF3"/>
-          <path d="M196 0 V30 M196 42 V122 M196 134 V232 M216 0 V232" stroke="#56634A" stroke-width=".9"/>
-          <path d="M206 0 V226" stroke="#C1B597" stroke-width=".8" stroke-dasharray="6 5"/>
-          <text class="mt" x="0" y="0" text-anchor="middle" letter-spacing="2" transform="translate(236 70) rotate(90)">세종대로</text>
+          <rect x="196" y="0" width="20" height="300" fill="#FCFAF3"/>
+          <path d="M196 0 V30 M196 42 V122 M196 134 V300 M216 0 V300" stroke="#56634A" stroke-width=".9"/>
+          <path d="M206 0 V300" stroke="#C1B597" stroke-width=".8" stroke-dasharray="6 5"/>
+          <text class="mt" x="0" y="0" text-anchor="middle" letter-spacing="2" transform="translate(236 72) rotate(90)">세종대로</text>
           <!-- 세종대로9길 -->
           <rect x="44" y="122" width="152" height="12" fill="#FCFAF3"/>
           <path d="M44 122 H196 M44 134 H196" stroke="#56634A" stroke-width=".7"/>
-          <!-- 블록 -->
-          <rect x="14" y="54" width="170" height="58" fill="#E9E3D3"/>
-          <rect x="230" y="40" width="76" height="70" fill="#E9E3D3"/>
-          <rect x="230" y="128" width="76" height="52" fill="#E9E3D3"/>
-          <text class="mt" x="146" y="118" text-anchor="middle">세종대로9길</text>
+          <text class="mt" x="150" y="116" text-anchor="middle">세종대로9길</text>
           <!-- 대한상공회의소 -->
-          <rect x="150" y="142" width="40" height="40" fill="#E6DECA" stroke="#7F8672" stroke-width=".8"/>
-          <text class="mt" x="170" y="197" text-anchor="middle">대한상의</text>
+          <rect x="146" y="142" width="36" height="40" fill="#E6DECA" stroke="#7F8672" stroke-width=".8"/>
+          <text class="mt" x="164" y="196" text-anchor="middle">대한상의</text>
           <!-- 숭례문 -->
-          <g transform="translate(206 214)">
+          <g transform="translate(206 212)">
             <path d="M-14 0 H14 L10 -6 H-10 Z" fill="#56634A"/>
             <path d="M-17 -6 H17 L12 -12 H-12 Z" fill="#33402A"/>
           </g>
-          <text class="mt" x="250" y="218" text-anchor="middle">숭례문</text>
+          <text class="mt" x="250" y="210" text-anchor="middle">숭례문</text>
           <!-- 퍼시픽타워 = 오펠리스 -->
           <rect x="68" y="142" width="64" height="44" fill="#E6DECA" stroke="#33402A" stroke-width=".9"/>
           <path d="M74 148 H126 M74 180 H126" stroke="#B8AC8E" stroke-width=".6"/>
-          <g transform="translate(56 196)">
+          <g transform="translate(56 152)">
             <rect x="-6.5" y="-6.5" width="13" height="13" rx="2.5" fill="none" stroke="#56634A" stroke-width=".9"/>
             <text x="0" y="3.6" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="10" fill="#33402A" font-weight="600">P</text>
           </g>
           <text class="mt b" x="100" y="200" text-anchor="middle">오펠리스</text>
           <text class="mt" x="100" y="213" text-anchor="middle">퍼시픽타워 20F</text>
-          <!-- walking route -->
-          <path class="route-line" d="M190 46 V120 C190 126 186 128 180 128 H106 C102 128 100 132 100 138" fill="none" stroke="#7A5F2B" stroke-width="1.8" stroke-linecap="round"/>
-          <text class="mt en" x="160" y="92" text-anchor="middle">walk 4 min</text>
+          <!-- 경로 ① 시청역 9번 출구 (금색) -->
+          <path class="route-line" d="M188 46 V119 C188 124 186 125 182 125 H112" fill="none" stroke="#7A5F2B" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- 경로 ② 서울역 3번 출구 (초록) -->
+          <path class="route-line" d="M190 262 V138 C190 133 188 131 184 131 H112" fill="none" stroke="#4F7A55" stroke-width="1.8" stroke-linecap="round"/>
           <!-- 시청역 9번 출구 -->
-          <g transform="translate(190 46)">
+          <g transform="translate(188 46)">
             <rect x="-30" y="-36" width="60" height="17" rx="8.5" fill="#33402A"/>
             <text x="0" y="-24" text-anchor="middle" font-family="Nanum Myeongjo, serif" font-size="10" fill="#F6F1E4" font-weight="700">시청역</text>
             <path d="M0 -19 V-6" stroke="#33402A" stroke-width=".9"/>
             <rect x="-5" y="-6" width="10" height="10" fill="#7A5F2B"/>
             <text x="0" y="1.8" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="9" fill="#FBF6E8" font-weight="600">9</text>
           </g>
+          <text class="mt en" x="160" y="84" text-anchor="middle">4 min</text>
+          <!-- 서울역 3번 출구 -->
+          <g transform="translate(190 262)">
+            <rect x="-5" y="-4" width="10" height="10" fill="#4F7A55"/>
+            <text x="0" y="3.8" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="9" fill="#FBF6E8" font-weight="600">3</text>
+            <path d="M0 6 V15" stroke="#33402A" stroke-width=".9"/>
+            <rect x="-30" y="15" width="60" height="17" rx="8.5" fill="#33402A"/>
+            <text x="0" y="27" text-anchor="middle" font-family="Nanum Myeongjo, serif" font-size="10" fill="#F6F1E4" font-weight="700">서울역</text>
+          </g>
+          <text class="mt en" x="174" y="250" text-anchor="end" style="fill:#4F7A55">7 min</text>
           <!-- pin -->
           <g class="pin">
             <path d="M100 140 C97 134 88 128 88 119 A12 12 0 1 1 112 119 C112 128 103 134 100 140Z" fill="#33402A"/>
             <circle cx="100" cy="119" r="4.6" fill="url(#gold)"/>
           </g>
-          <!-- 서울역 방향 -->
-          <text class="mt" x="306" y="196" text-anchor="end">↓ 서울역 3번 출구 7분</text>
+          <!-- 범례 -->
+          <g font-family="Nanum Myeongjo, serif" font-size="10" fill="#33402A">
+            <path d="M20 262 H40" stroke="#7A5F2B" stroke-width="1.8" stroke-dasharray="1.5 4.5" stroke-linecap="round"/>
+            <text x="46" y="265.5">시청역 9번 출구 · 4분</text>
+            <path d="M20 280 H40" stroke="#4F7A55" stroke-width="1.8" stroke-dasharray="1.5 4.5" stroke-linecap="round"/>
+            <text x="46" y="283.5">서울역 3번 출구 · 7분</text>
+          </g>
           <!-- north -->
           <g transform="translate(300 16)">
             <path d="M0 -6 L4 6 L0 3.5 L-4 6Z" fill="#33402A"/>
@@ -947,23 +936,17 @@ section{position:relative}
           <div><h3>지하철</h3>
             <p>1·2호선 <b>시청역 9번 출구</b> · 도보 약 4분</p>
             <p>1·4호선 <b>서울역 3번 출구</b> · 도보 약 7분</p>
-            <small>시청역에서 숭례문 방향으로 세종대로를 따라 내려오다 대한상공회의소 옆 골목(세종대로9길)으로 들어오시면 퍼시픽타워입니다.</small>
+            <small>두 역 모두 세종대로를 따라 걷다가 대한상공회의소 옆 골목(세종대로9길)으로 들어오시면 퍼시픽타워입니다. 시청역에서는 숭례문 방향(남쪽), 서울역에서는 숭례문을 지나 시청 방향(북쪽)으로 오시면 됩니다.</small>
           </div>
         </div>
         <div class="route-item">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="2.5"/><path d="M4 10 H20"/><path d="M8 14.5 h.01 M16 14.5 h.01" stroke-width="2"/><path d="M7 18 V20.5 M17 18 V20.5"/></svg>
           <div><h3>버스</h3>
-            <dl class="bus">
-              <div><dt>삼성본관앞<small>02131</small></dt>
-                <dd><i style="--c:#3D5BAB">간선</i>406 · 500 · 504 · 603 · 700<br><i style="--c:#5E9E3C">지선</i>1711 · 7022</dd></div>
-              <div><dt>시청역8번출구<small>02132</small></dt>
-                <dd><i style="--c:#3D5BAB">간선</i>172 · 400 · 401 · 402 · 472 · 600 · 602<br><i style="--c:#5E9E3C">지선</i>7016 <i style="--c:#8C8E7C">일반</i>790 · 799</dd></div>
-              <div><dt>소공동주민센터<small>02128</small></dt>
-                <dd><i style="--c:#3D5BAB">간선</i>150 · 172 · 402 · 405 · 472 · 501 · 502 · 506 · 708 · 709<br><i style="--c:#5E9E3C">지선</i>1711 · 7011 · 7016 <i style="--c:#8C8E7C">일반</i>799</dd></div>
-              <div><dt>신한은행본점<small>02233</small></dt>
-                <dd><i style="--c:#3D5BAB">간선</i>703 <i style="--c:#8C8E7C">일반</i>790 · 799<br><i style="--c:#C0473B">광역</i>1000 · 1200 · 1900 · 3201 · 4101 · 4103 · 4104 · 4108 · 5000 · 5005 · 5500-2 · 7111 · 7200 · 8800 · 9000 · 9000-1 · 9007 · 9200 · 9401 · 9709 · 9709N · 9710 · 9710-1</dd></div>
-            </dl>
-            <small>노선은 변경될 수 있으니 출발 전 지도 앱에서 확인해 주세요.</small>
+            <p><b>삼성본관앞 · 시청역8번출구</b> 정류장 하차</p>
+            <small>간선 172 · 402 · 406 · 472 · 500 · 600 · 700 등</small>
+            <p style="margin-top:10px"><b>신한은행본점</b> 정류장 하차 <span style="font-size:12px">(경기·인천 광역버스)</span></p>
+            <small>1000 · 1200 · 5000 · 9000 · 9401 등</small>
+            <small style="margin-top:8px">그 밖의 노선은 지도 앱에서 '오펠리스'로 검색해 주세요.</small>
           </div>
         </div>
         <div class="route-item">
@@ -1301,7 +1284,7 @@ section{position:relative}
 
   /* map links */
   const PLACE = encodeURIComponent('오펠리스');
-  $('#mapNaver').href = 'https://map.naver.com/p/search/' + PLACE;
+  $('#mapNaver').href = 'https://map.naver.com/p/search/' + encodeURIComponent('오펠리스웨딩컨벤션');
   $('#mapKakao').href = 'https://map.kakao.com/link/search/' + PLACE;
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   $('#mapTmap').href = 'tmap://search?name=' + PLACE;
