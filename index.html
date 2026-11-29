@@ -12,11 +12,14 @@
 <meta property="og:title" content="변용철 · 최주현 결혼합니다">
 <meta property="og:description" content="2027년 3월 7일 일요일 오후 3시 · 오펠리스 라비제홀(20F)">
 <meta property="og:locale" content="ko_KR">
-<!-- 배포 주소가 정해지면 추가 (카톡 미리보기 이미지는 1200×630 권장, 반드시 https 절대주소):
-<meta property="og:url" content="https://...">
-<meta property="og:image" content="https://.../img/og.jpg">  ← img/og.jpg 준비됨, 주소만 채우면 됨
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"> -->
-<meta name="twitter:card" content="summary">
+<!-- 카톡 미리보기 (주소를 바꾸면 아래 3줄도 함께 수정) -->
+<meta property="og:url" content="https://byc5093-jpg.github.io/wedding/">
+<meta property="og:image" content="https://byc5093-jpg.github.io/wedding/img/og.jpg">
+<meta name="twitter:image" content="https://byc5093-jpg.github.io/wedding/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="변용철 · 최주현 웨딩 사진">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="변용철 · 최주현 결혼합니다">
 <meta name="twitter:description" content="2027년 3월 7일 일요일 오후 3시 · 오펠리스 라비제홀(20F)">
 <link rel="preload" as="image" href="img/main.webp" fetchpriority="high">
@@ -157,7 +160,13 @@ section{position:relative}
 .side.l{left:5px;transform:translateY(-50%) rotate(180deg)}
 .side.r{right:5px}
 .cover .spacer{flex:1;min-height:18px}
-/* cover photo — data-hero = "arch" | "frame" | "full" */
+/* cover photo — data-hero = "inset" | "arch" | "frame" | "full" */
+/* D — 와이드 사진 + 안쪽 흰 선 (레퍼런스 스타일) */
+.cover[data-hero="inset"] .side{display:none}
+.cover[data-hero="inset"] .hero{width:calc(100% + 24px);margin:16px -12px 0;aspect-ratio:4/5;max-height:56svh}
+.cover[data-hero="inset"] .hero img{object-position:50% 38%}
+.cover[data-hero="inset"] .hero::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.85);pointer-events:none}
+.cover[data-hero="inset"] .core{margin-top:22px}
 .hero{position:relative;margin:28px auto 0;flex:none}
 .hero-in{width:100%;height:100%;overflow:hidden;background:#E3DDCC}
 .hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
@@ -674,7 +683,7 @@ section{position:relative}
 <main class="paper" id="main">
 
   <!-- COVER -->
-  <section class="cover" id="cover" data-hero="full">
+  <section class="cover" id="cover" data-hero="inset">
     <div class="mast rv" style="--d:.1s"><span>Vol. 01</span><b>The Wedding</b><span>Spring 2027</span></div>
     <div class="mast2 rv" style="--d:.15s"></div>
     <span class="side l rv" style="--d:.9s">Save the date — MMXXVII</span>
