@@ -325,7 +325,7 @@ section{position:relative}
 /* gallery */
 .gal{max-width:322px;margin:40px auto 0;display:grid;gap:4px}
 .gt{position:relative;appearance:none;border:0;padding:0;cursor:zoom-in;overflow:hidden;background:#E9E2D1;display:block;width:100%}
-.gt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease),opacity .6s ease;opacity:0}
+.gt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;transition:transform .8s var(--ease),opacity .6s ease;opacity:0}
 .gt img.ok{opacity:1}
 .gt:hover img{transform:scale(1.04)}
 .gt .ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--en);font-style:italic;font-size:15px;color:var(--ink-3);
@@ -1162,7 +1162,9 @@ section{position:relative}
     NAVER_MAP_KEY: '',
     ADDRESS: '서울특별시 중구 세종대로9길 41',
     LAT: 37.5617, LNG: 126.9744,          // 지오코딩 실패 시 쓰는 대략 좌표
-    GALLERY: Array.from({ length: 12 }, (_, i) => 'img/gallery/' + String(i + 1).padStart(2, '0') + '.webp')
+    /* 갤러리 순서: 숫자 = img/gallery 의 파일 번호. 순서를 바꾸려면 숫자만 옮기면 됩니다.
+       파일명 순서로 되돌리려면 [1,2,3,4,5,6,7,8,9,10,11,12] */
+    GALLERY: [11, 10, 1, 5, 6, 2, 3, 4, 9, 7, 8, 12].map(n => 'img/gallery/' + String(n).padStart(2, '0') + '.webp')
   };
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
