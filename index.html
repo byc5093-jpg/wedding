@@ -1164,7 +1164,10 @@ section{position:relative}
     LAT: 37.5617, LNG: 126.9744,          // 지오코딩 실패 시 쓰는 대략 좌표
     /* 갤러리 순서: 숫자 = img/gallery 의 파일 번호. 순서를 바꾸려면 숫자만 옮기면 됩니다.
        파일명 순서로 되돌리려면 [1,2,3,4,5,6,7,8,9,10,11,12] */
-    GALLERY: [11, 10, 1, 5, 6, 2, 3, 4, 9, 7, 8, 12].map(n => 'img/gallery/' + String(n).padStart(2, '0') + '.webp')
+    /* 참석 의사 받기: 구글 Apps Script 웹 앱 주소(https://script.google.com/macros/s/.../exec)를 넣으면
+       응답이 구글 시트에 쌓이고 메일 알림이 옵니다. 비워 두면 어디에도 전달되지 않습니다. */
+    RSVP_URL: 'https://script.google.com/macros/s/AKfycbweynRv87I_so6OVT2muvu6v6KI4dWDz9QYPCXnaOtanC9SejKErG2Nm-D2v0Uo98vhkg/exec',
+    GALLERY: [11, 10, 1, 5, 6, 2, 7, 8, 12, 3, 4, 9].map(n => 'img/gallery/' + String(n).padStart(2, '0') + '.webp')
   };
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -1399,11 +1402,23 @@ section{position:relative}
     count = Math.min(10, Math.max(1, count + Number(b.dataset.step))); renderCount();
   }));
   renderCount();
-  $('#rsvpSend').addEventListener('click', () => {
+  $('#rsvpSend').addEventListener('click', async () => {
     const name = $('#rsvpName').value.trim();
     if (!name){ $('#rsvpErr').textContent = '성함을 입력해 주세요.'; $('#rsvpName').focus(); return; }
     const side = $('[data-name="side"] [aria-pressed="true"]').textContent;
     const meal = $('[data-name="meal"] [aria-pressed="true"]').textContent;
+    const sendBtn = $('#rsvpSend');
+    if (CONFIG.RSVP_URL){
+      sendBtn.disabled = true; sendBtn.textContent = '전달하는 중…'; $('#rsvpErr').textContent = '';
+      try {
+        await fetch(CONFIG.RSVP_URL, { method: 'POST', mode: 'no-cors',
+          body: new URLSearchParams({ side, name, count: String(count), meal }) });
+      } catch(_){
+        $('#rsvpErr').textContent = '전달에 실패했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';
+        sendBtn.disabled = false; sendBtn.textContent = '전달하기'; return;
+      }
+      sendBtn.disabled = false; sendBtn.textContent = '전달하기';
+    }
     try { localStorage.setItem('rsvp-yongcheol-juhyun', JSON.stringify({ side, name, count, meal, at: new Date().toISOString() })); } catch(_){}
     const p = $('#rsvpThanks');
     p.textContent = '';
@@ -1541,6 +1556,26 @@ section{position:relative}
       const wet = ctx.createGain(); wet.gain.value = .32;
       bus.connect(master); bus.connect(verb).connect(wet).connect(master);
     }
+    /* 아이폰: 무음(진동) 모드에서도 소리가 나도록 '미디어 재생'으로 전환
+       - Safari 16.4+ : navigator.audioSession
+       - 그 외 : 소리 없는 오디오를 함께 재생해 미디어 채널을 열어 둠 */
+    let keepAlive = null;
+    function unlockIOS(){
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(_){}
+      if (keepAlive) return;
+      const sr = 8000, n = sr / 2, buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf);
+      const w = (o, str) => { for (let i = 0; i < str.length; i++) dv.setUint8(o + i, str.charCodeAt(i)); };
+      w(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+      dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+      dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+      w(36, 'data'); dv.setUint32(40, n * 2, true);
+      keepAlive = new Audio(URL.createObjectURL(new Blob([buf], { type: 'audio/wav' })));
+      keepAlive.loop = true; keepAlive.setAttribute('playsinline', ''); keepAlive.preload = 'auto';
+    }
+    /* 다른 앱으로 갔다가 돌아오면 다시 깨우기 */
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && playing && ctx && ctx.state !== 'running') ctx.resume();
+    });
     function tine(m, t, v){
       const f = 440 * Math.pow(2, (m - 69) / 12);
       [[1, v, 2.6], [2, v * .28, .9], [5.4, v * .1, .22]].forEach(([mul, g0, dec]) => {
@@ -1564,8 +1599,10 @@ section{position:relative}
     }
     return {
       toggle(){
+        unlockIOS();
         if (!ctx) init();
         if (!playing){
+          if (keepAlive) keepAlive.play().catch(() => {});
           ctx.resume();
           idx = 0; loopStart = ctx.currentTime + .15;
           master.gain.cancelScheduledValues(ctx.currentTime);
@@ -1579,7 +1616,7 @@ section{position:relative}
           master.gain.linearRampToValueAtTime(0, ctx.currentTime + .6);
           clearInterval(timer);
           playing = false;
-          setTimeout(() => { if (!playing) ctx.suspend(); }, 2600);
+          setTimeout(() => { if (!playing){ ctx.suspend(); if (keepAlive) keepAlive.pause(); } }, 2600);
         }
         return playing;
       }
