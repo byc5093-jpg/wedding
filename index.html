@@ -233,7 +233,6 @@ section{position:relative}
 .family .pa{font-size:14.5px;letter-spacing:.06em;color:var(--ink-body);text-align:right}
 .family .of{font-size:14px;color:var(--ink-2);margin:0 12px 0 3px;letter-spacing:.02em}
 .family b{font-size:17.5px;font-weight:700;color:var(--ink);letter-spacing:.16em;text-align:left}
-.greet #contactOpen{margin-top:34px}
 
 /* contact sheet */
 .ct-group{margin-top:24px;border-top:1px solid var(--ink)}
@@ -377,11 +376,25 @@ section{position:relative}
 .acct .who{font-size:13.5px;color:var(--ink-3);letter-spacing:.06em}
 .acct .who b{color:var(--ink);font-weight:400;margin-left:6px;font-size:15.5px;letter-spacing:.08em}
 .acct .num{font-size:13.5px;color:var(--ink-2);margin-top:6px;letter-spacing:.02em}
-.acct .num span{font-family:var(--en);font-size:16px;color:var(--ink);letter-spacing:.04em;margin-left:4px;font-weight:500}
+.acct .num span{display:block;font-family:var(--kr);font-size:15.5px;color:var(--ink);letter-spacing:.03em;margin:3px 0 0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .copy{appearance:none;flex:none;border:1px solid var(--ink);background:none;font-size:13px;letter-spacing:.08em;padding:9px 14px;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
 .copy:hover,.copy:active{background:var(--ink);color:var(--paper)}
+.acct-btns{display:flex;flex-direction:column;gap:6px;flex:none}
+.acct-btns .copy{width:84px}
+.kpay{display:flex;align-items:center;justify-content:center;width:84px;padding:8px 0;background:#FEE500;border:1px solid #FEE500;color:#191600;
+  font-size:12.5px;font-weight:700;letter-spacing:.02em;text-decoration:none;font-family:var(--kr)}
+.kpay[hidden]{display:none}
+.kpay:active{background:#F2D900}
 
-/* rsvp */
+/* rsvp — 날짜 바로 아래, 눈에 띄는 패널 */
+.sec.rsvp{padding-bottom:84px}
+.rsvp-panel{margin:40px 22px 0;padding:46px 20px 40px;text-align:center;background-color:var(--card);background-image:var(--noise);
+  border:1px solid var(--line);box-shadow:0 18px 34px -26px rgba(30,36,18,.45);position:relative}
+.rsvp-panel::before{content:"";position:absolute;inset:6px;border:1px solid rgba(156,126,62,.35);pointer-events:none}
+.rsvp-panel .ko-title{margin-top:18px}
+.rsvp-panel .lead{margin-top:16px}
+.rsvp-panel .btn{margin-top:26px;min-width:220px}
+.rsvp-note{font-size:12.5px;color:var(--ink-3);margin-top:14px;letter-spacing:.02em}
 .rsvp-card{max-width:322px;margin:34px auto 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:18px 4px;display:grid;grid-template-columns:1fr 1px 1fr}
 .rsvp-card .vr{background:var(--line)}
 .rsvp-card p{font-family:var(--en);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
@@ -742,10 +755,6 @@ section{position:relative}
         <span class="pa">변성우 · 정진희</span><span class="of">의 차남</span><b>용철</b>
         <span class="pa">최명환 · 윤선희</span><span class="of">의 차녀</span><b>주현</b>
       </div>
-      <button class="btn rv" id="contactOpen" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.8 L9.4 3.5 L11 7.9 L9 9.4 C10 11.6 12.4 14 14.6 15 L16.1 13 L20.5 14.6 L20.2 17.4 C20 18.9 18.7 20 17.2 19.9 C10 19.3 4.7 14 4.1 6.8 C4 5.3 5.1 4 6.6 3.8Z"/></svg>
-        연락하기
-      </button>
     </div>
   </section>
 
@@ -776,11 +785,23 @@ section{position:relative}
     </div>
   </section>
 
+  <!-- RSVP -->
+  <section class="sec rsvp reveal">
+    <div class="folio"><i>p. 04</i></div>
+    <div class="rsvp-panel">
+      <div class="sec-head rv"><span class="no foil">III.</span><span class="en">R.S.V.P</span><span class="rule"></span></div>
+      <h2 class="ko-title rv">참석 여부 전달</h2>
+      <p class="lead rv">축하의 마음으로 와 주시는 분들께<br>정성껏 자리를 준비하려 합니다.<br>참석 여부를 미리 알려 주시면<br>감사하겠습니다.</p>
+      <button class="btn solid rv" id="rsvpOpen" type="button">참석 의사 전달하기</button>
+      <p class="rsvp-note rv">응답은 신랑·신부에게만 전달됩니다.</p>
+    </div>
+  </section>
+
   <!-- GALLERY -->
   <section class="sec gallery reveal">
-    <div class="folio"><i>p. 04</i></div>
+    <div class="folio"><i>p. 05</i></div>
     <div class="sec-body">
-      <div class="sec-head rv"><span class="no foil">III.</span><span class="en">Gallery</span><span class="rule"></span></div>
+      <div class="sec-head rv"><span class="no foil">IV.</span><span class="en">Gallery</span><span class="rule"></span></div>
       <h2 class="ko-title rv">우리의 순간</h2>
       <p class="lead rv">사진을 누르면 크게 넘겨 보실 수 있어요.</p>
       <!-- 레이아웃: data-layout = "grid"(3열 정사각) · "feature"(2열 세로형) · "mosaic"(매거진 모자이크) -->
@@ -790,9 +811,9 @@ section{position:relative}
 
   <!-- VENUE -->
   <section class="sec venue reveal">
-    <div class="folio"><i>p. 05</i></div>
+    <div class="folio"><i>p. 06</i></div>
     <div class="sec-body">
-      <div class="sec-head rv"><span class="no foil">IV.</span><span class="en">Location</span><span class="rule"></span></div>
+      <div class="sec-head rv"><span class="no foil">V.</span><span class="en">Location</span><span class="rule"></span></div>
       <svg class="pavilion ill draw rv" viewBox="0 0 280 170" aria-hidden="true">
         <path d="M14 156 H266"/>
         <path d="M72 91 L140 45 L208 91"/>
@@ -843,9 +864,9 @@ section{position:relative}
 
   <!-- DIRECTIONS -->
   <section class="sec directions reveal">
-    <div class="folio"><i>p. 06</i></div>
+    <div class="folio"><i>p. 07</i></div>
     <div class="sec-body">
-      <div class="sec-head rv"><span class="no foil">V.</span><span class="en">Directions</span><span class="rule"></span></div>
+      <div class="sec-head rv"><span class="no foil">VI.</span><span class="en">Directions</span><span class="rule"></span></div>
       <h2 class="ko-title rv">오시는 길</h2>
 
       <div class="map rv">
@@ -969,9 +990,9 @@ section{position:relative}
 
   <!-- GIFT -->
   <section class="sec gift reveal">
-    <div class="folio"><i>p. 07</i></div>
+    <div class="folio"><i>p. 08</i></div>
     <div class="sec-body">
-      <div class="sec-head rv"><span class="no foil">VI.</span><span class="en">With Heart</span><span class="rule"></span></div>
+      <div class="sec-head rv"><span class="no foil">VII.</span><span class="en">With Heart</span><span class="rule"></span></div>
       <h2 class="ko-title rv">마음 전하실 곳</h2>
       <p class="lead rv">참석이 어려우신 분들을 위해<br>계좌번호를 함께 안내드립니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
 
@@ -980,36 +1001,21 @@ section{position:relative}
           <button class="acc-btn" type="button" aria-expanded="false" aria-controls="accG"><span>신랑측<small>Groom</small></span>
             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 L6 8.5 L10 4.5"/></svg></button>
           <div class="acc-panel" id="accG"><div class="acc-inner">
-            <div class="acct"><div><p class="who">신랑<b>변용철</b></p><p class="num">카카오뱅크<span>3333-02-1267064</span></p></div><button class="copy" type="button" data-copy="카카오뱅크 3333021267064" aria-label="변용철 카카오뱅크 계좌번호 복사">복사</button></div>
-            <!-- 신랑 부모님 계좌 (번호 받으면 추가) <div class="acct"><div><p class="who">신랑<b>아버지</b></p><p class="num">샘플은행<span>000-000000-00-002</span></p></div><button class="copy" type="button" data-copy="000-000000-00-002">복사</button></div> -->
-            <!-- 신랑 부모님 계좌 (번호 받으면 추가) <div class="acct"><div><p class="who">신랑<b>어머니</b></p><p class="num">가상은행<span>000-000000-00-003</span></p></div><button class="copy" type="button" data-copy="000-000000-00-003">복사</button></div> -->
+            <div class="acct"><div><p class="who">신랑<b>변용철</b></p><p class="num">카카오뱅크<span>3333-39-0019818</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="카카오뱅크 3333390019818" aria-label="변용철 카카오뱅크 계좌번호 복사">복사</button><a class="kpay" data-kpay="groom" target="_blank" rel="noopener" aria-label="변용철에게 카카오페이로 송금" hidden>카카오페이</a></div></div>
+            <div class="acct"><div><p class="who">아버지<b>변성우</b></p><p class="num">아이엠뱅크<span>063-08-106113</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="아이엠뱅크 06308106113" aria-label="변성우 아이엠뱅크 계좌번호 복사">복사</button></div></div>
+            <div class="acct"><div><p class="who">어머니<b>정진희</b></p><p class="num">농협은행<span>302-1468-9663-71</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="농협은행 3021468966371" aria-label="정진희 농협은행 계좌번호 복사">복사</button></div></div>
           </div></div>
         </div>
         <div class="acc">
           <button class="acc-btn" type="button" aria-expanded="false" aria-controls="accB"><span>신부측<small>Bride</small></span>
             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 L6 8.5 L10 4.5"/></svg></button>
           <div class="acc-panel" id="accB"><div class="acc-inner">
-            <div class="acct"><div><p class="who">신부<b>최주현</b></p><p class="num">카카오뱅크<span>3333-30-6321572</span></p></div><button class="copy" type="button" data-copy="카카오뱅크 3333306321572" aria-label="최주현 카카오뱅크 계좌번호 복사">복사</button></div>
-            <div class="acct"><div><p class="who">아버지<b>최명환</b></p><p class="num">국민은행<span>440202-01-062083</span></p></div><button class="copy" type="button" data-copy="국민은행 44020201062083" aria-label="최명환 국민은행 계좌번호 복사">복사</button></div>
-            <div class="acct"><div><p class="who">어머니<b>윤선희</b></p><p class="num">하나은행<span>226-015092-00107</span></p></div><button class="copy" type="button" data-copy="하나은행 22601509200107" aria-label="윤선희 하나은행 계좌번호 복사">복사</button></div>
+            <div class="acct"><div><p class="who">신부<b>최주현</b></p><p class="num">카카오뱅크<span>3333-30-6321572</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="카카오뱅크 3333306321572" aria-label="최주현 카카오뱅크 계좌번호 복사">복사</button><a class="kpay" data-kpay="bride" target="_blank" rel="noopener" aria-label="최주현에게 카카오페이로 송금" hidden>카카오페이</a></div></div>
+            <div class="acct"><div><p class="who">아버지<b>최명환</b></p><p class="num">국민은행<span>440202-01-062083</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="국민은행 44020201062083" aria-label="최명환 국민은행 계좌번호 복사">복사</button></div></div>
+            <div class="acct"><div><p class="who">어머니<b>윤선희</b></p><p class="num">하나은행<span>226-015092-00107</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="하나은행 22601509200107" aria-label="윤선희 하나은행 계좌번호 복사">복사</button></div></div>
           </div></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- RSVP -->
-  <section class="sec rsvp reveal">
-    <div class="folio"><i>p. 08</i></div>
-    <div class="sec-body">
-      <div class="sec-head rv"><span class="no foil">VII.</span><span class="en">R.S.V.P</span><span class="rule"></span></div>
-      <h2 class="ko-title rv">참석 여부 전달</h2>
-      <p class="lead rv">축하의 마음으로 와 주시는 분들께<br>불편함 없도록 정성껏 자리를 준비하려 합니다.<br>참석 여부를 미리 알려 주시면 감사하겠습니다.</p>
-      <div class="rsvp-card rv">
-        <div><p>When</p><b>3월 7일 오후 3시</b></div><span class="vr"></span>
-        <div><p>Where</p><b>20F 라비제홀</b></div>
-      </div>
-      <button class="btn solid rv" id="rsvpOpen" type="button" style="margin-top:28px">참석 의사 전달하기</button>
     </div>
   </section>
 
@@ -1092,47 +1098,6 @@ section{position:relative}
   </div>
 </div>
 
-<!-- Contact sheet -->
-<div class="sheet-wrap" id="contactSheet" aria-hidden="true">
-  <div class="sheet-dim" data-close></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="contactTitle" tabindex="-1">
-    <span class="grab" data-close></span>
-    <h3 id="contactTitle">연락하기</h3>
-    <p class="hint">축하의 마음을 직접 전해 주세요.</p>
-    <div class="ct-group">
-      <p class="ct-side">신랑측<small>Groom</small></p>
-      <div class="ct"><p class="who">신랑<b>변용철</b></p><div class="ct-btns">
-        <a href="tel:010-0000-0001" aria-label="신랑 변용철에게 전화하기"><svg viewBox="0 0 24 24"><path d="M6.6 3.8 L9.4 3.5 L11 7.9 L9 9.4 C10 11.6 12.4 14 14.6 15 L16.1 13 L20.5 14.6 L20.2 17.4 C20 18.9 18.7 20 17.2 19.9 C10 19.3 4.7 14 4.1 6.8 C4 5.3 5.1 4 6.6 3.8Z"/></svg></a>
-        <a href="sms:010-0000-0001" aria-label="신랑 변용철에게 문자 보내기"><svg viewBox="0 0 24 24"><path d="M4 5.5 H20 V16 H10 L6 19.5 V16 H4 Z"/><path d="M8 10.8 h.01 M12 10.8 h.01 M16 10.8 h.01" stroke-width="2"/></svg></a>
-      </div></div>
-      <div class="ct"><p class="who">아버지<b>변성우</b></p><div class="ct-btns">
-        <a href="tel:010-0000-0002" aria-label="신랑 아버지 변성우님께 전화하기"><svg viewBox="0 0 24 24"><path d="M6.6 3.8 L9.4 3.5 L11 7.9 L9 9.4 C10 11.6 12.4 14 14.6 15 L16.1 13 L20.5 14.6 L20.2 17.4 C20 18.9 18.7 20 17.2 19.9 C10 19.3 4.7 14 4.1 6.8 C4 5.3 5.1 4 6.6 3.8Z"/></svg></a>
-        <a href="sms:010-0000-0002" aria-label="신랑 아버지 변성우님께 문자 보내기"><svg viewBox="0 0 24 24"><path d="M4 5.5 H20 V16 H10 L6 19.5 V16 H4 Z"/><path d="M8 10.8 h.01 M12 10.8 h.01 M16 10.8 h.01" stroke-width="2"/></svg></a>
-      </div></div>
-      <div class="ct"><p class="who">어머니<b>정진희</b></p><div class="ct-btns">
-        <a href="tel:010-0000-0003" aria-label="신랑 어머니 정진희님께 전화하기"><svg viewBox="0 0 24 24"><path d="M6.6 3.8 L9.4 3.5 L11 7.9 L9 9.4 C10 11.6 12.4 14 14.6 15 L16.1 13 L20.5 14.6 L20.2 17.4 C20 18.9 18.7 20 17.2 19.9 C10 19.3 4.7 14 4.1 6.8 C4 5.3 5.1 4 6.6 3.8Z"/></svg></a>
-        <a href="sms:010-0000-0003" aria-label="신랑 어머니 정진희님께 문자 보내기"><svg viewBox="0 0 24 24"><path d="M4 5.5 H20 V16 H10 L6 19.5 V16 H4 Z"/><path d="M8 10.8 h.01 M12 10.8 h.01 M16 10.8 h.01" stroke-width="2"/></svg></a>
-      </div></div>
-    </div>
-    <div class="ct-group">
-      <p class="ct-side">신부측<small>Bride</small></p>
-      <div class="ct"><p class="who">신부<b>최주현</b></p><div class="ct-btns">
-        <a href="tel:010-0000-0004" aria-label="신부 최주현에게 전화하기"><svg viewBox="0 0 24 24"><path d="M6.6 3.8 L9.4 3.5 L11 7.9 L9 9.4 C10 11.6 12.4 14 14.6 15 L16.1 13 L20.5 14.6 L20.2 17.4 C20 18.9 18.7 20 17.2 19.9 C10 19.3 4.7 14 4.1 6.8 C4 5.3 5.1 4 6.6 3.8Z"/></svg></a>
-        <a href="sms:010-0000-0004" aria-label="신부 최주현에게 문자 보내기"><svg viewBox="0 0 24 24"><path d="M4 5.5 H20 V16 H10 L6 19.5 V16 H4 Z"/><path d="M8 10.8 h.01 M12 10.8 h.01 M16 10.8 h.01" stroke-width="2"/></svg></a>
-      </div></div>
-      <div class="ct"><p class="who">아버지<b>최명환</b></p><div class="ct-btns">
-        <a href="tel:010-0000-0005" aria-label="신부 아버지 최명환님께 전화하기"><svg viewBox="0 0 24 24"><path d="M6.6 3.8 L9.4 3.5 L11 7.9 L9 9.4 C10 11.6 12.4 14 14.6 15 L16.1 13 L20.5 14.6 L20.2 17.4 C20 18.9 18.7 20 17.2 19.9 C10 19.3 4.7 14 4.1 6.8 C4 5.3 5.1 4 6.6 3.8Z"/></svg></a>
-        <a href="sms:010-0000-0005" aria-label="신부 아버지 최명환님께 문자 보내기"><svg viewBox="0 0 24 24"><path d="M4 5.5 H20 V16 H10 L6 19.5 V16 H4 Z"/><path d="M8 10.8 h.01 M12 10.8 h.01 M16 10.8 h.01" stroke-width="2"/></svg></a>
-      </div></div>
-      <div class="ct"><p class="who">어머니<b>윤선희</b></p><div class="ct-btns">
-        <a href="tel:010-0000-0006" aria-label="신부 어머니 윤선희님께 전화하기"><svg viewBox="0 0 24 24"><path d="M6.6 3.8 L9.4 3.5 L11 7.9 L9 9.4 C10 11.6 12.4 14 14.6 15 L16.1 13 L20.5 14.6 L20.2 17.4 C20 18.9 18.7 20 17.2 19.9 C10 19.3 4.7 14 4.1 6.8 C4 5.3 5.1 4 6.6 3.8Z"/></svg></a>
-        <a href="sms:010-0000-0006" aria-label="신부 어머니 윤선희님께 문자 보내기"><svg viewBox="0 0 24 24"><path d="M4 5.5 H20 V16 H10 L6 19.5 V16 H4 Z"/><path d="M8 10.8 h.01 M12 10.8 h.01 M16 10.8 h.01" stroke-width="2"/></svg></a>
-      </div></div>
-    </div>
-    <button class="btn wide" type="button" data-close style="margin-top:26px">닫기</button>
-  </div>
-</div>
-
 <!-- Gallery lightbox -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기" aria-hidden="true">
   <div class="lb-bar">
@@ -1163,6 +1128,8 @@ section{position:relative}
        파일명 순서로 되돌리려면 [1,2,3,4,5,6,7,8,9,10,11,12] */
     /* 참석 의사 받기: 구글 Apps Script 웹 앱 주소(https://script.google.com/macros/s/.../exec)를 넣으면
        응답이 구글 시트에 쌓이고 메일 알림이 옵니다. 비워 두면 어디에도 전달되지 않습니다. */
+    /* 카카오페이 송금 링크 (https://qr.kakaopay.com/...) — 넣으면 카카오뱅크 계좌 옆에 버튼이 생깁니다 */
+    KAKAOPAY: { groom: 'https://qr.kakaopay.com/FTdp0lZGc', bride: '' },
     RSVP_URL: 'https://script.google.com/macros/s/AKfycbweynRv87I_so6OVT2muvu6v6KI4dWDz9QYPCXnaOtanC9SejKErG2Nm-D2v0Uo98vhkg/exec',
     GALLERY: [11, 10, 1, 5, 6, 2, 3, 4, 9, 7, 8, 12].map(n => 'img/gallery/' + String(n).padStart(2, '0') + '.webp')
   };
@@ -1291,6 +1258,10 @@ section{position:relative}
     toast(msg);
   }
   $('#copyBtn').addEventListener('click', () => copyText('서울특별시 중구 세종대로9길 41, 퍼시픽타워 20F 오펠리스', '주소가 복사되었어요'));
+  $$('.kpay').forEach(a => {
+    const url = CONFIG.KAKAOPAY[a.dataset.kpay];
+    if (url){ a.href = url; a.hidden = false; }
+  });
   $$('.copy').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copy, '계좌번호가 복사되었어요')));
 
   /* map links */
@@ -1355,7 +1326,6 @@ section{position:relative}
     form.hidden = false; done.hidden = true; $('#rsvpErr').textContent = '';
     openSheet(sheet);
   });
-  $('#contactOpen').addEventListener('click', () => openSheet($('#contactSheet')));
 
   $$('.seg').forEach(seg => seg.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
