@@ -379,12 +379,15 @@ section{position:relative}
 .acct .num span{display:block;font-family:var(--kr);font-size:15.5px;color:var(--ink);letter-spacing:.03em;margin:3px 0 0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .copy{appearance:none;flex:none;border:1px solid var(--ink);background:none;font-size:13px;letter-spacing:.08em;padding:9px 14px;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
 .copy:hover,.copy:active{background:var(--ink);color:var(--paper)}
-.acct-btns{display:flex;flex-direction:column;gap:6px;flex:none}
-.acct-btns .copy{width:84px}
-.kpay{display:flex;align-items:center;justify-content:center;width:84px;padding:8px 0;background:#FEE500;border:1px solid #FEE500;color:#191600;
-  font-size:12.5px;font-weight:700;letter-spacing:.02em;text-decoration:none;font-family:var(--kr)}
+.acct-btns{display:flex;flex-direction:row;align-items:center;gap:6px;flex:none}
+.acct-btns .copy{width:64px}
+.acct-btns .copy{height:35px;padding:0}
+.kpay{display:block;width:35px;height:35px;border-radius:8px;overflow:hidden;line-height:0;-webkit-tap-highlight-color:transparent;transition:transform .15s,filter .15s}
+.kpay img{width:100%;height:100%;object-fit:contain;display:block}
 .kpay[hidden]{display:none}
-.kpay:active{background:#F2D900}
+.kpay-slot{width:35px;height:35px;flex:none}
+.kpay:not([hidden])+.kpay-slot{display:none}
+.kpay:active{transform:scale(.96);filter:brightness(.95)}
 
 /* rsvp — 날짜 바로 아래, 눈에 띄는 패널 */
 .sec.rsvp{padding-bottom:84px}
@@ -1001,18 +1004,18 @@ section{position:relative}
           <button class="acc-btn" type="button" aria-expanded="false" aria-controls="accG"><span>신랑측<small>Groom</small></span>
             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 L6 8.5 L10 4.5"/></svg></button>
           <div class="acc-panel" id="accG"><div class="acc-inner">
-            <div class="acct"><div><p class="who">신랑<b>변용철</b></p><p class="num">카카오뱅크<span>3333-39-0019818</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="카카오뱅크 3333390019818" aria-label="변용철 카카오뱅크 계좌번호 복사">복사</button><a class="kpay" data-kpay="groom" target="_blank" rel="noopener" aria-label="변용철에게 카카오페이로 송금" hidden>카카오페이</a></div></div>
-            <div class="acct"><div><p class="who">아버지<b>변성우</b></p><p class="num">아이엠뱅크<span>063-08-106113</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="아이엠뱅크 06308106113" aria-label="변성우 아이엠뱅크 계좌번호 복사">복사</button></div></div>
-            <div class="acct"><div><p class="who">어머니<b>정진희</b></p><p class="num">농협은행<span>302-1468-9663-71</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="농협은행 3021468966371" aria-label="정진희 농협은행 계좌번호 복사">복사</button></div></div>
+            <div class="acct"><div><p class="who">신랑<b>변용철</b></p><p class="num">카카오뱅크<span>3333-39-0019818</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="카카오뱅크 3333390019818" aria-label="변용철 카카오뱅크 계좌번호 복사">복사</button><a class="kpay" data-kpay="groom" target="_blank" rel="noopener" aria-label="변용철에게 카카오페이로 송금" hidden><img src="img/kakaopay.png" alt="카카오페이" width="96" height="96"></a><span class="kpay-slot" aria-hidden="true"></span></div></div>
+            <div class="acct"><div><p class="who">아버지<b>변성우</b></p><p class="num">아이엠뱅크<span>063-08-106113</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="아이엠뱅크 06308106113" aria-label="변성우 아이엠뱅크 계좌번호 복사">복사</button><span class="kpay-slot" aria-hidden="true"></span></div></div>
+            <div class="acct"><div><p class="who">어머니<b>정진희</b></p><p class="num">농협은행<span>302-1468-9663-71</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="농협은행 3021468966371" aria-label="정진희 농협은행 계좌번호 복사">복사</button><span class="kpay-slot" aria-hidden="true"></span></div></div>
           </div></div>
         </div>
         <div class="acc">
           <button class="acc-btn" type="button" aria-expanded="false" aria-controls="accB"><span>신부측<small>Bride</small></span>
             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 L6 8.5 L10 4.5"/></svg></button>
           <div class="acc-panel" id="accB"><div class="acc-inner">
-            <div class="acct"><div><p class="who">신부<b>최주현</b></p><p class="num">카카오뱅크<span>3333-30-6321572</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="카카오뱅크 3333306321572" aria-label="최주현 카카오뱅크 계좌번호 복사">복사</button><a class="kpay" data-kpay="bride" target="_blank" rel="noopener" aria-label="최주현에게 카카오페이로 송금" hidden>카카오페이</a></div></div>
-            <div class="acct"><div><p class="who">아버지<b>최명환</b></p><p class="num">국민은행<span>440202-01-062083</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="국민은행 44020201062083" aria-label="최명환 국민은행 계좌번호 복사">복사</button></div></div>
-            <div class="acct"><div><p class="who">어머니<b>윤선희</b></p><p class="num">하나은행<span>226-015092-00107</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="하나은행 22601509200107" aria-label="윤선희 하나은행 계좌번호 복사">복사</button></div></div>
+            <div class="acct"><div><p class="who">신부<b>최주현</b></p><p class="num">카카오뱅크<span>3333-30-6321572</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="카카오뱅크 3333306321572" aria-label="최주현 카카오뱅크 계좌번호 복사">복사</button><a class="kpay" data-kpay="bride" target="_blank" rel="noopener" aria-label="최주현에게 카카오페이로 송금" hidden><img src="img/kakaopay.png" alt="카카오페이" width="96" height="96"></a><span class="kpay-slot" aria-hidden="true"></span></div></div>
+            <div class="acct"><div><p class="who">아버지<b>최명환</b></p><p class="num">국민은행<span>440202-01-062083</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="국민은행 44020201062083" aria-label="최명환 국민은행 계좌번호 복사">복사</button><span class="kpay-slot" aria-hidden="true"></span></div></div>
+            <div class="acct"><div><p class="who">어머니<b>윤선희</b></p><p class="num">하나은행<span>226-015092-00107</span></p></div><div class="acct-btns"><button class="copy" type="button" data-copy="하나은행 22601509200107" aria-label="윤선희 하나은행 계좌번호 복사">복사</button><span class="kpay-slot" aria-hidden="true"></span></div></div>
           </div></div>
         </div>
       </div>
