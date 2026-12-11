@@ -47,7 +47,7 @@
   --grow:cubic-bezier(.7,0,.18,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:#E4DCCB;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html{background:#E4DCCB;overscroll-behavior-y:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 html.locked,html.locked body{overflow:hidden;height:100%}
 body.sheet-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 body{font-family:var(--kr);color:var(--ink);background:#E4DCCB;font-feature-settings:"lnum";-webkit-font-smoothing:antialiased}
@@ -130,8 +130,8 @@ button{font-family:inherit;color:inherit}
 main{position:relative;width:100%;max-width:390px;margin:0 auto;overflow:hidden;visibility:hidden;box-shadow:0 0 0 1px rgba(80,70,40,.06),0 30px 60px -30px rgba(50,45,30,.22)}
 main.show{visibility:visible}
 section{position:relative}
-.rv{opacity:0;transform:translateY(20px);filter:blur(3px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease),filter 1.3s var(--ease);transition-delay:var(--d,0s)}
-.in .rv{opacity:1;transform:none;filter:none}
+.rv{opacity:0;transform:translateY(20px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease);transition-delay:var(--d,0s)}
+.in .rv{opacity:1;transform:none}
 
 /* line-drawing */
 .ill{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
@@ -151,7 +151,7 @@ section{position:relative}
 .folio i{font-style:italic;letter-spacing:.08em;font-size:12px}
 
 /* cover */
-.cover{min-height:100vh;min-height:100svh;padding:calc(66px + env(safe-area-inset-top)) 30px 34px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cover{min-height:100vh;min-height:var(--app-h,100svh);padding:calc(66px + env(safe-area-inset-top)) 30px 34px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .mast{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:11px;border-bottom:1px solid var(--line);font-family:var(--en);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
 .mast span:first-child{text-align:left}.mast span:last-child{text-align:right}
 .mast b{font-weight:500;font-style:italic;font-size:13px;letter-spacing:.06em;text-transform:none;color:var(--ink)}
@@ -163,7 +163,7 @@ section{position:relative}
 /* cover photo — data-hero = "inset" | "arch" | "frame" | "full" */
 /* D — 와이드 사진 + 안쪽 흰 선 (레퍼런스 스타일) */
 .cover[data-hero="inset"] .side{display:none}
-.cover[data-hero="inset"] .hero{width:calc(100% + 24px);margin:16px -12px 0;aspect-ratio:4/5;max-height:56svh}
+.cover[data-hero="inset"] .hero{width:calc(100% + 24px);margin:16px -12px 0;aspect-ratio:4/5;max-height:calc(var(--app-h,100svh) * .56)}
 .cover[data-hero="inset"] .hero img{object-position:50% 38%}
 .cover[data-hero="inset"] .hero::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.85);pointer-events:none}
 .cover[data-hero="inset"] .core{margin-top:22px}
@@ -183,7 +183,7 @@ section{position:relative}
 /* C — 풀블리드 */
 .cover[data-hero="full"]{padding-top:0}
 .cover[data-hero="full"] .mast,.cover[data-hero="full"] .mast2,.cover[data-hero="full"] .side{display:none}
-.cover[data-hero="full"] .hero{width:calc(100% + 60px);margin:0 -30px;height:min(62svh,540px)}
+.cover[data-hero="full"] .hero{width:calc(100% + 60px);margin:0 -30px;height:min(calc(var(--app-h,100svh) * .62),540px)}
 .cover[data-hero="full"] .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(rgba(244,239,227,0),var(--paper) 92%);pointer-events:none}
 .cover[data-hero="full"] .core{margin-top:-46px;position:relative;z-index:1}
 .core{width:min(330px,calc(100vw - 60px));text-align:center}
@@ -451,7 +451,7 @@ section{position:relative}
 
 /* bgm */
 .bgm{position:fixed;top:calc(14px + env(safe-area-inset-top));right:max(14px,calc(50% - 195px + 14px));width:40px;height:40px;border-radius:50%;
-  border:1px solid rgba(51,64,42,.35);background:rgba(250,247,239,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;
+  border:1px solid rgba(51,64,42,.35);background:rgba(250,247,239,.95);display:grid;place-items:center;
   z-index:45;cursor:pointer;opacity:0;transform:scale(.8);pointer-events:none;transition:opacity .7s ease,transform .7s var(--ease);color:var(--ink);appearance:none}
 .bgm.show{opacity:1;transform:none;pointer-events:auto}
 .bgm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
@@ -796,7 +796,6 @@ section{position:relative}
       <h2 class="ko-title rv">참석 여부 전달</h2>
       <p class="lead rv">축하의 마음으로 와 주시는 분들께<br>정성껏 자리를 준비하려 합니다.<br>참석 여부를 미리 알려 주시면<br>감사하겠습니다.</p>
       <button class="btn solid rv" id="rsvpOpen" type="button">참석 의사 전달하기</button>
-      <p class="rsvp-note rv">응답은 신랑·신부에게만 전달됩니다.</p>
     </div>
   </section>
 
@@ -997,7 +996,7 @@ section{position:relative}
     <div class="sec-body">
       <div class="sec-head rv"><span class="no foil">VII.</span><span class="en">With Heart</span><span class="rule"></span></div>
       <h2 class="ko-title rv">마음 전하실 곳</h2>
-      <p class="lead rv">참석이 어려우신 분들을 위해<br>계좌번호를 함께 안내드립니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+      <p class="lead rv">참석이 어려우신 분들을 위해<br>계좌번호를 함께 안내드립니다.</p>
 
       <div class="accs rv">
         <div class="acc">
@@ -1132,11 +1131,22 @@ section{position:relative}
     /* 참석 의사 받기: 구글 Apps Script 웹 앱 주소(https://script.google.com/macros/s/.../exec)를 넣으면
        응답이 구글 시트에 쌓이고 메일 알림이 옵니다. 비워 두면 어디에도 전달되지 않습니다. */
     /* 카카오페이 송금 링크 (https://qr.kakaopay.com/...) — 넣으면 카카오뱅크 계좌 옆에 버튼이 생깁니다 */
-    KAKAOPAY: { groom: 'https://qr.kakaopay.com/FTdp0lZGc', bride: '' },
+    KAKAOPAY: { groom: 'https://qr.kakaopay.com/FTdp0lZGc', bride: 'https://qr.kakaopay.com/FL9odRpix' },
     RSVP_URL: 'https://script.google.com/macros/s/AKfycbweynRv87I_so6OVT2muvu6v6KI4dWDz9QYPCXnaOtanC9SejKErG2Nm-D2v0Uo98vhkg/exec',
     GALLERY: [11, 10, 1, 5, 6, 2, 3, 4, 9, 7, 8, 12].map(n => 'img/gallery/' + String(n).padStart(2, '0') + '.webp')
   };
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  /* 카카오톡 등 인앱 브라우저는 스크롤할 때 아래 툴바가 들어갔다 나오면서 화면 높이 자체가 바뀝니다.
+     높이 기준(vh)을 처음 한 번만 px로 고정해서, 스크롤 중 레이아웃이 출렁이지 않게 합니다. */
+  (function(){
+    const root = document.documentElement;
+    let w = window.innerWidth;
+    const setH = () => root.style.setProperty('--app-h', window.innerHeight + 'px');
+    setH();
+    window.addEventListener('resize', () => { if (window.innerWidth !== w){ w = window.innerWidth; setH(); } });
+    window.addEventListener('orientationchange', () => setTimeout(setH, 300));
+  })();
 
   /* card face = exact copy of the cover's title block */
   $('#cardCore').innerHTML = $('#coverCore').innerHTML;
