@@ -325,7 +325,7 @@ section{position:relative}
 
 /* gallery */
 .gal{max-width:322px;margin:40px auto 0;display:grid;gap:4px}
-.gt{position:relative;appearance:none;border:0;padding:0;cursor:default;overflow:hidden;background:#E9E2D1;display:block;width:100%}
+.gt{position:relative;appearance:none;border:0;padding:0;cursor:zoom-in;overflow:hidden;background:#E9E2D1;display:block;width:100%}
 .gt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;transition:transform .8s var(--ease),opacity .6s ease;opacity:0}
 .gt img.ok{opacity:1}
 .gt .ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--en);font-style:italic;font-size:15px;color:var(--ink-3);
@@ -352,6 +352,8 @@ section{position:relative}
 .lb-count{font-family:var(--en);font-size:15px;letter-spacing:.18em}
 .lb-x{appearance:none;background:none;border:0;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:#EFE9DA}
 .lb-x svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.3;fill:none;stroke-linecap:round}
+.lb,.lb *{touch-action:pan-x}
+.lb-bar,.lb-bar *,.lb-nav{touch-action:manipulation}
 .lb-track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
 .lb-track::-webkit-scrollbar{display:none}
 .lb-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:0 0 calc(30px + env(safe-area-inset-bottom))}
@@ -1414,8 +1416,8 @@ section{position:relative}
     const N = CONFIG.GALLERY.length;
     let idx = 0, lbOpen = false, lbLast = null, raf = 0;
     gal.innerHTML = CONFIG.GALLERY.map((src, i) =>
-      '<div class="gt">' +
-      '<img src="' + src + '" alt="웨딩 사진 ' + (i + 1) + '" loading="lazy" decoding="async"><span class="ph">' + String(i + 1).padStart(2, '0') + '</span></div>').join('');
+      '<button class="gt" type="button" data-i="' + i + '" aria-label="사진 ' + (i + 1) + ' 크게 보기">' +
+      '<img src="' + src + '" alt="" loading="lazy" decoding="async"><span class="ph">' + String(i + 1).padStart(2, '0') + '</span></button>').join('');
     track.innerHTML = CONFIG.GALLERY.map((src, i) =>
       '<div class="lb-slide"><img src="' + src + '" alt="사진 ' + (i + 1) + '" loading="lazy" decoding="async" draggable="false"></div>').join('');
     /* show placeholders until real photos are uploaded */
@@ -1441,8 +1443,14 @@ section{position:relative}
       lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true');
       unlockScroll(); if (lbLast) lbLast.focus({ preventScroll: true });
     }
-    /* 사진 확대 보기는 꺼 둠 — 다시 켜려면 아래 줄의 // 를 지우세요 */
-    // gal.addEventListener('click', e => { const b = e.target.closest('.gt'); if (b) open(+b.dataset.i); });
+    gal.addEventListener('click', e => { const b = e.target.closest('.gt'); if (b) open(+b.dataset.i); });
+    /* 크게 본 사진은 손가락으로 확대(핀치 줌)되지 않게 — 좌우 넘기기만 허용 */
+    const noZoom = e => { if (lbOpen) e.preventDefault(); };
+    lb.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    lb.addEventListener('touchstart', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, noZoom, { passive: false }));
+    let lastTap = 0;
+    lb.addEventListener('touchend', e => { const n = Date.now(); if (n - lastTap < 320) e.preventDefault(); lastTap = n; }, { passive: false });
     track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
     $('#lbClose').addEventListener('click', close);
     $('#lbPrev').addEventListener('click', () => go(idx - 1));
