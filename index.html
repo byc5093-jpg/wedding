@@ -471,6 +471,9 @@ section{position:relative}
 .lead,.poem,.dmsg,.ko-date,.names-ko,.family .pa,.family .of,.info dd,.route-item p,.route-item small,
 .cover-foot .v,.acct .who,.acct .num,.ct .who,.sheet .hint,.sheet-done p,.rsvp-card b,.mbtn,.btn,.acc-btn,.lbl,.seg button{
   -webkit-text-stroke:.3px currentColor}
+/* 사진 길게 눌러 저장·공유·복사 막기 (메인 사진 · 갤러리 · 크게 보기) */
+.hero,.gal,.lb-track{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hero img,.gt img,.lb-slide img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
 @media (prefers-reduced-motion:reduce){
   .env-float,.tap-en,.cue span,.route-line,.bgm[aria-pressed="true"]::after,.cover.in .sheen{animation:none}
 }
@@ -1444,6 +1447,13 @@ section{position:relative}
       unlockScroll(); if (lbLast) lbLast.focus({ preventScroll: true });
     }
     gal.addEventListener('click', e => { const b = e.target.closest('.gt'); if (b) open(+b.dataset.i); });
+    /* 사진 위에서 길게 누르기·오른쪽 클릭·끌어가기 막기 */
+    [gal, lb, $('.hero')].forEach(el => {
+      if (!el) return;
+      el.addEventListener('contextmenu', e => e.preventDefault());
+      el.addEventListener('dragstart', e => e.preventDefault());
+    });
+    $$('.hero img').forEach(img => img.setAttribute('draggable', 'false'));
     /* 크게 본 사진은 손가락으로 확대(핀치 줌)되지 않게 — 좌우 넘기기만 허용 */
     const noZoom = e => { if (lbOpen) e.preventDefault(); };
     lb.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
