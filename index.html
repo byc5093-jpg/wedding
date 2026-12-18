@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F3EEE2">
-<title>변용철 · 최주현 결혼합니다</title>
+<title>변용철 ♥ 최주현 결혼합니다</title>
 <meta name="description" content="2027년 3월 7일 일요일 오후 3시, 오펠리스 라비제홀(20F)에서 변용철과 최주현이 결혼합니다.">
 <!-- 링크 미리보기 (카카오톡 · 메신저) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yongcheol &amp; Juhyun — The Wedding">
-<meta property="og:title" content="변용철 · 최주현 결혼합니다">
-<meta property="og:description" content="2027년 3월 7일 일요일 오후 3시 · 오펠리스 라비제홀(20F)">
+<meta property="og:title" content="변용철 ♥ 최주현 결혼합니다">
+<meta property="og:description" content="2027년 3월 7일 일요일 오후 3시&#10;중구 퍼시픽타워 20F 오펠리스">
 <meta property="og:locale" content="ko_KR">
 <!-- 카톡 미리보기 (주소를 바꾸면 아래 3줄도 함께 수정) -->
-<meta property="og:url" content="https://byc5093-jpg.github.io/wedding/">
-<meta property="og:image" content="https://byc5093-jpg.github.io/wedding/img/og.jpg">
-<meta name="twitter:image" content="https://byc5093-jpg.github.io/wedding/img/og.jpg">
+<meta property="og:url" content="https://yongcheol-juhyun.netlify.app/">
+<meta property="og:image" content="https://yongcheol-juhyun.netlify.app/img/og.jpg">
+<meta name="twitter:image" content="https://yongcheol-juhyun.netlify.app/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="변용철 · 최주현 웨딩 사진">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="변용철 · 최주현 결혼합니다">
-<meta name="twitter:description" content="2027년 3월 7일 일요일 오후 3시 · 오펠리스 라비제홀(20F)">
+<meta name="twitter:title" content="변용철 ♥ 최주현 결혼합니다">
+<meta name="twitter:description" content="2027년 3월 7일 일요일 오후 3시&#10;중구 퍼시픽타워 20F 오펠리스">
 <link rel="preload" as="image" href="img/main.webp" fetchpriority="high">
+<!-- 카카오톡 공유 (청첩장 보기 / 위치 보기 카드) -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.2/kakao.min.js" integrity="sha384-zt/G7/KfaRQ9dT/QIkS0ujMtzouJqzuSJcXVQu50x0rl/+mD1dc70AeOejVbMD9E" crossorigin="anonymous" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Nanum+Myeongjo:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -323,10 +325,9 @@ section{position:relative}
 
 /* gallery */
 .gal{max-width:322px;margin:40px auto 0;display:grid;gap:4px}
-.gt{position:relative;appearance:none;border:0;padding:0;cursor:zoom-in;overflow:hidden;background:#E9E2D1;display:block;width:100%}
+.gt{position:relative;appearance:none;border:0;padding:0;cursor:default;overflow:hidden;background:#E9E2D1;display:block;width:100%}
 .gt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;transition:transform .8s var(--ease),opacity .6s ease;opacity:0}
 .gt img.ok{opacity:1}
-.gt:hover img{transform:scale(1.04)}
 .gt .ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--en);font-style:italic;font-size:15px;color:var(--ink-3);
   background:var(--card);background-image:var(--noise);box-shadow:inset 0 0 0 1px var(--line)}
 .gt img.ok+.ph{display:none}
@@ -805,7 +806,6 @@ section{position:relative}
     <div class="sec-body">
       <div class="sec-head rv"><span class="no foil">IV.</span><span class="en">Gallery</span><span class="rule"></span></div>
       <h2 class="ko-title rv">우리의 순간</h2>
-      <p class="lead rv">사진을 누르면 크게 넘겨 보실 수 있어요.</p>
       <!-- 레이아웃: data-layout = "grid"(3열 정사각) · "feature"(2열 세로형) · "mosaic"(매거진 모자이크) -->
       <div class="gal rv" id="gal" data-layout="grid"></div>
     </div>
@@ -1131,6 +1131,10 @@ section{position:relative}
     /* 참석 의사 받기: 구글 Apps Script 웹 앱 주소(https://script.google.com/macros/s/.../exec)를 넣으면
        응답이 구글 시트에 쌓이고 메일 알림이 옵니다. 비워 두면 어디에도 전달되지 않습니다. */
     /* 카카오페이 송금 링크 (https://qr.kakaopay.com/...) — 넣으면 카카오뱅크 계좌 옆에 버튼이 생깁니다 */
+    /* 카카오톡 공유 카드 — Kakao Developers 의 JavaScript 키를 넣으면
+       [청첩장 보기 / 위치 보기] 버튼이 달린 카드로 공유됩니다. 비워 두면 일반 링크 공유. */
+    KAKAO_JS_KEY: 'c6dd8a2003736f27aaa2fda196ee3d37',
+    SITE_URL: 'https://yongcheol-juhyun.netlify.app/',
     KAKAOPAY: { groom: 'https://qr.kakaopay.com/FTdp0lZGc', bride: 'https://qr.kakaopay.com/FL9odRpix' },
     RSVP_URL: 'https://script.google.com/macros/s/AKfycbweynRv87I_so6OVT2muvu6v6KI4dWDz9QYPCXnaOtanC9SejKErG2Nm-D2v0Uo98vhkg/exec',
     GALLERY: [11, 10, 1, 5, 6, 2, 3, 4, 9, 7, 8, 12].map(n => 'img/gallery/' + String(n).padStart(2, '0') + '.webp')
@@ -1377,7 +1381,27 @@ section{position:relative}
   const cleanUrl = location.href.split('#')[0].replace(/[?&]open=1/, '').replace(/\?$/, '');
   $('#copyLink').addEventListener('click', () => copyText(cleanUrl, '링크가 복사되었어요'));
   $('#shareKakao').addEventListener('click', async () => {
-    const data = { title: '변용철 · 최주현 결혼합니다', text: '2027년 3월 7일 일요일 오후 3시 · 오펠리스 라비제홀(20F)', url: cleanUrl };
+    const SITE = CONFIG.SITE_URL;
+    if (CONFIG.KAKAO_JS_KEY && window.Kakao){
+      try {
+        if (!Kakao.isInitialized()) Kakao.init(CONFIG.KAKAO_JS_KEY);
+        Kakao.Share.sendDefault({
+          objectType: 'location',
+          address: '서울 중구 세종대로9길 41',
+          addressTitle: '오펠리스 (퍼시픽타워 20F)',
+          content: {
+            title: '변용철 ♥ 최주현 결혼합니다',
+            description: '2027년 3월 7일 일요일 오후 3시\n중구 퍼시픽타워 20F 오펠리스',
+            imageUrl: SITE + 'img/og.jpg',
+            imageWidth: 1200, imageHeight: 630,
+            link: { mobileWebUrl: SITE, webUrl: SITE }
+          },
+          buttons: [{ title: '청첩장 보기', link: { mobileWebUrl: SITE, webUrl: SITE } }]
+        });
+        return;
+      } catch(e){ /* 실패하면 아래 일반 공유로 */ }
+    }
+    const data = { title: '변용철 ♥ 최주현 결혼합니다', text: '2027년 3월 7일 일요일 오후 3시\n중구 퍼시픽타워 20F 오펠리스', url: cleanUrl };
     if (navigator.share){
       try { await navigator.share(data); return; } catch(e){ if (e && e.name === 'AbortError') return; }
     }
@@ -1390,8 +1414,8 @@ section{position:relative}
     const N = CONFIG.GALLERY.length;
     let idx = 0, lbOpen = false, lbLast = null, raf = 0;
     gal.innerHTML = CONFIG.GALLERY.map((src, i) =>
-      '<button class="gt" type="button" data-i="' + i + '" aria-label="사진 ' + (i + 1) + ' 크게 보기">' +
-      '<img src="' + src + '" alt="" loading="lazy" decoding="async"><span class="ph">' + String(i + 1).padStart(2, '0') + '</span></button>').join('');
+      '<div class="gt">' +
+      '<img src="' + src + '" alt="웨딩 사진 ' + (i + 1) + '" loading="lazy" decoding="async"><span class="ph">' + String(i + 1).padStart(2, '0') + '</span></div>').join('');
     track.innerHTML = CONFIG.GALLERY.map((src, i) =>
       '<div class="lb-slide"><img src="' + src + '" alt="사진 ' + (i + 1) + '" loading="lazy" decoding="async" draggable="false"></div>').join('');
     /* show placeholders until real photos are uploaded */
@@ -1417,7 +1441,8 @@ section{position:relative}
       lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true');
       unlockScroll(); if (lbLast) lbLast.focus({ preventScroll: true });
     }
-    gal.addEventListener('click', e => { const b = e.target.closest('.gt'); if (b) open(+b.dataset.i); });
+    /* 사진 확대 보기는 꺼 둠 — 다시 켜려면 아래 줄의 // 를 지우세요 */
+    // gal.addEventListener('click', e => { const b = e.target.closest('.gt'); if (b) open(+b.dataset.i); });
     track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
     $('#lbClose').addEventListener('click', close);
     $('#lbPrev').addEventListener('click', () => go(idx - 1));
